@@ -1,0 +1,30 @@
+step 1: 
+"I am working in my current terminal directory. Use your Write tool to create a file named exactly ./watcher.py. 
+It should use the Foundation and AppKit (NSWorkspace) modules from PyObjC to create a SystemUnlockObserver class. 
+This class must listen for the com.apple.screenIsUnlocked notification. 
+It should accept a callback function in its initialization, and trigger that callback whenever the screen is unlocked."
+
+======================================================================================================================
+
+step 2: 
+"Now, use your Write tool to create a file named exactly ./desk_app.py in the current directory. Create a class named DeskBuddyApp that inherits from rumps.App.
+
+Give it an internal timer tracking elapsed seconds, with a default limit of 20 minutes.
+
+Use a @rumps.timer(1) that ticks every 1 second. If elapsed time reaches the limit, pause the timer and trigger a native macOS alert (using rumps.alert).
+
+The alert should say 'Time to Rest!' and give two buttons: 'Lock Screen' and 'Add 2 Mins'.
+
+If 'Lock Screen' is clicked, use os.system and osascript -e 'tell application "System Events" to keystroke "q" using {command down, control down}' to lock the screen.
+
+If 'Add 2 Mins' is clicked, reduce the elapsed time by 2 minutes and resume the timer.
+
+Include a menu bar dropdown item to manually 'Reset Timer'."
+======================================================================================================================
+
+step 3:
+
+"Finally, use your Write tool to create a file named exactly ./main.py in the current directory. Import DeskBuddyApp from desk_app.py and SystemUnlockObserver from watcher.py. Create a main() function that initializes the app, initializes the watcher (passing the app's reset method as the callback), and runs the app using .run(). Once the file is written, use your bash tool to run python3 main.py so we can test it."
+======================================================================================================================
+======================================================================================================================
+======================================================================================================================
